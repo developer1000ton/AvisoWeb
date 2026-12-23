@@ -2,4 +2,7 @@
 
 declare(strict_types=1);
 
-// Punto de entrada reservado para el futuro sitio web.
+require_once dirname(__DIR__) . '/app/Controllers/HomeController.php';
+
+$controller = new HomeController();
+$controller->index();
