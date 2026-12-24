@@ -14,7 +14,12 @@ $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOT
     <title>AvisoWeb — encuentra lo que buscas</title>
     <script>
         (() => {
-            const savedTheme = localStorage.getItem('avisoweb-theme');
+            let savedTheme = null;
+            try {
+                savedTheme = localStorage.getItem('avisoweb-theme');
+            } catch (error) {
+                // La página conserva el tema oscuro cuando el navegador bloquea el almacenamiento local.
+            }
             const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
             document.documentElement.dataset.bsTheme = theme;
             document.documentElement.dataset.theme = theme;
@@ -48,20 +53,29 @@ $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOT
 </header>
 
 <main>
-    <section class="hero-section">
-        <div class="container hero-content">
-            <p class="eyebrow"><span></span> EL MERCADO LOCAL, MÁS CERCA</p>
-            <h1>Encuentra eso que<br class="d-none d-sm-block"> <span>estabas buscando.</span></h1>
-            <p class="hero-copy">Productos, servicios y oportunidades de tu ciudad.<br class="d-none d-md-block"> Todo en un mismo lugar.</p>
-            <form class="search-panel" role="search" action="#anuncios" method="get">
-                <label class="search-input"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Buscar anuncios</span><input type="search" name="q" placeholder="¿Qué estás buscando hoy?" autocomplete="off"></label>
-                <span class="search-divider" aria-hidden="true"></span>
-                <label class="location-input"><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="visually-hidden">Ubicación</span><input type="text" name="ubicacion" placeholder="Toda Bolivia"></label>
-                <button type="submit" class="btn btn-primary search-button">Buscar <i class="bi bi-arrow-right ms-2"></i></button>
-            </form>
-            <p class="popular-searches">Tendencias: <a href="#anuncios">departamentos</a><a href="#anuncios">celulares</a><a href="#anuncios">autos usados</a></p>
+    <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+        <div class="container hero-layout">
+            <div class="hero-copy-column">
+                <p class="eyebrow"><span></span> EL MERCADO LOCAL, MÁS CERCA</p>
+                <h1 id="hero-heading">Lo que buscas.<br><span>Está más cerca.</span></h1>
+                <p class="hero-copy">Encuentra productos, servicios y nuevas oportunidades de personas cerca de ti.</p>
+                <form class="search-panel" role="search" action="#anuncios" method="get">
+                    <label class="search-input"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Buscar anuncios</span><input type="search" name="q" placeholder="¿Qué estás buscando?" autocomplete="off"></label>
+                    <span class="search-divider" aria-hidden="true"></span>
+                    <label class="location-input"><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="visually-hidden">Ubicación</span><input type="text" name="ubicacion" placeholder="Toda Bolivia"></label>
+                    <button type="submit" class="btn btn-primary search-button" aria-label="Buscar anuncios"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                </form>
+                <p class="popular-searches"><span>Popular:</span><a href="#anuncios">departamentos</a><a href="#anuncios">celulares</a><a href="#anuncios">autos usados</a></p>
+            </div>
+            <div class="hero-gallery" aria-label="Selección de anuncios destacados">
+                <figure class="hero-photo hero-photo-main"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Computadora portátil MacBook Air en un escritorio" fetchpriority="high"><figcaption><span class="hero-photo-category"><i class="bi bi-laptop" aria-hidden="true"></i> Tecnología</span><span class="hero-photo-title">MacBook Air M2</span></figcaption></figure>
+                <figure class="hero-photo hero-photo-small"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=520&amp;q=82" alt="Cámara fotográfica Sony Alpha" loading="eager"><figcaption><i class="bi bi-camera" aria-hidden="true"></i> Cámara Sony Alpha</figcaption></figure>
+                <div class="hero-note"><span class="hero-note-icon"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></span><span><strong>Oportunidades locales</strong><small>Encuentra algo cerca de ti</small></span></div>
+                <span class="hero-gallery-index" aria-hidden="true">01 <i></i> 06</span>
+            </div>
         </div>
-        <div class="hero-glow" aria-hidden="true"></div>
     </section>
 
     <section class="category-section container" id="categorias" aria-labelledby="category-heading">
@@ -69,8 +83,10 @@ $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOT
         <div class="category-grid">
             <?php foreach ($categories as $category): ?>
                 <a class="category-card" href="#anuncios" aria-label="Anuncios de <?= $escape($category['name']) ?>">
-                    <span class="category-icon"><i class="bi <?= $escape($category['icon']) ?>" aria-hidden="true"></i></span>
-                    <span><?= $escape($category['name']) ?></span><i class="bi bi-arrow-up-right category-arrow" aria-hidden="true"></i>
+                    <img src="https://images.unsplash.com/<?= $escape($category['image']) ?>?auto=format&amp;fit=crop&amp;w=520&amp;q=78" alt="" loading="lazy">
+                    <span class="category-shade" aria-hidden="true"></span>
+                    <span class="category-content"><span class="category-icon"><i class="bi <?= $escape($category['icon']) ?>" aria-hidden="true"></i></span><span><?= $escape($category['name']) ?></span></span>
+                    <i class="bi bi-arrow-up-right category-arrow" aria-hidden="true"></i>
                 </a>
             <?php endforeach; ?>
         </div>

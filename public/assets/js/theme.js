@@ -13,7 +13,11 @@
     applyTheme(document.documentElement.dataset.theme || 'dark');
     toggle.addEventListener('click', () => {
         const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('avisoweb-theme', nextTheme);
+        try {
+            localStorage.setItem('avisoweb-theme', nextTheme);
+        } catch (error) {
+            // El cambio de tema sigue aplicándose aunque el navegador no permita guardarlo.
+        }
         applyTheme(nextTheme);
     });
 })();

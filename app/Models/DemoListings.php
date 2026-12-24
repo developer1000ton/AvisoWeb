@@ -6,12 +6,12 @@ declare(strict_types=1);
 function demoCategories(): array
 {
     return [
-        ['name' => 'Tecnología', 'icon' => 'bi-cpu'],
-        ['name' => 'Electrónica', 'icon' => 'bi-headphones'],
-        ['name' => 'Hogar', 'icon' => 'bi-house-heart'],
-        ['name' => 'Vehículos', 'icon' => 'bi-car-front'],
-        ['name' => 'Servicios', 'icon' => 'bi-tools'],
-        ['name' => 'Inmuebles', 'icon' => 'bi-buildings'],
+        ['name' => 'Tecnología', 'icon' => 'bi-cpu', 'image' => 'photo-1517336714731-489689fd1ca8'],
+        ['name' => 'Electrónica', 'icon' => 'bi-headphones', 'image' => 'photo-1505740420928-5e560c06d30e'],
+        ['name' => 'Hogar', 'icon' => 'bi-house-heart', 'image' => 'photo-1555041469-a586c61ea9bc'],
+        ['name' => 'Vehículos', 'icon' => 'bi-car-front', 'image' => 'photo-1552519507-da3b142c6e3d'],
+        ['name' => 'Servicios', 'icon' => 'bi-tools', 'image' => 'photo-1558655146-d09347e92766'],
+        ['name' => 'Inmuebles', 'icon' => 'bi-buildings', 'image' => 'photo-1600210492486-724fe5c67fb0'],
     ];
 }
 
